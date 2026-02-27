@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Admin</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <div>
+      <h1>Panel de Administración</h1>
+      <p>Gestiona y registra los cursos de la plataforma</p>
+    </div>
+    <div class="dashboard-actions">
+      <button id="btnAbrirForm">+ Registrar Curso</button>
+      <button id="logout">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRAR CURSO -->
+  <div id="formContainer">
+    <form id="cursoForm">
+      <!-- Botón X para cerrar -->
+      <button type="button" id="btnCerrarModal" title="Cerrar">✕</button>
+
+      <h2>Nuevo Curso</h2>
+      <p class="subtitle">Llena todos los campos para registrar</p>
+
+      <input type="text"   name="nombre_curso" placeholder="Nombre del curso" required>
+      <input type="text"   name="instructor"   placeholder="Instructor"        required>
+      <input type="number" name="costo"        placeholder="Costo ($)"         required>
+      <input type="number" name="horas"        placeholder="Duración en horas" required>
+      <button type="submit">Crear Curso</button>
+    </form>
+  </div>
+
+  <!-- CURSOS REGISTRADOS -->
+  <section class="cursos-section">
+    <h2>Cursos Registrados</h2>
+    <div id="cursos"></div>
+  </section>
+
+  <script src="/main.js"></script>
+</body>
+</html>

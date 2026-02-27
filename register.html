@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrarse - Cursoss</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .panel-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 30% 40%, rgba(107,29,47,0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 70% 85%, rgba(107,29,47,0.12) 0%, transparent 55%),
+        var(--bg3);
+    }
+
+    .panel-left-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--tinto);
+      background: rgba(107,29,47,0.1);
+      border: 1px solid rgba(107,29,47,0.18);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+
+    .panel-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .panel-left h2 em {
+      color: var(--tinto);
+      font-style: italic;
+    }
+
+    .panel-left p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 340px;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .panel-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .panel-feature-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tinto);
+      flex-shrink: 0;
+    }
+
+    .panel-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 50px;
+      background: var(--bg2);
+      position: relative;
+    }
+
+    .panel-right form {
+      background: none;
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      max-width: 360px;
+    }
+
+    .back-link {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 0.83rem;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--tinto); }
+
+    body {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      min-height: 100vh !important;
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr !important; }
+      .panel-left { display: none; }
+      .panel-right { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANEL IZQUIERDO -->
+  <div class="panel-left">
+    <div class="panel-left-content">
+      <span class="panel-tag">Crea tu cuenta</span>
+      <h2>Empieza hoy <em>gratis</em></h2>
+      <p>Unete a miles de estudiantes que ya estan aprendiendo y creciendo con nuestra plataforma.</p>
+      <div class="panel-features">
+        <div class="panel-feature">
+          <span class="panel-feature-dot"></span>
+          Registro rapido y sencillo
+        </div>
+        <div class="panel-feature">
+          <span class="panel-feature-dot"></span>
+          Acceso inmediato a los cursos
+        </div>
+        <div class="panel-feature">
+          <span class="panel-feature-dot"></span>
+          Comunidad de aprendizaje
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL DERECHO -->
+  <div class="panel-right">
+    <form id="registerForm">
+      <h2>Crear cuenta</h2>
+      <p class="subtitle">Solo toma un momento</p>
+
+      <div class="input-group">
+        <input type="text" name="nombre" id="nombre" placeholder="nombre" required>
+        <label for="nombre">Tu nombre</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" name="correo" id="correo" placeholder="correo" required>
+        <label for="correo">Correo electronico</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" name="password" id="password" placeholder="password" required>
+        <label for="password">Contrasena</label>
+      </div>
+
+      <button type="submit">Crear cuenta</button>
+
+      <p style="text-align:center; font-size:0.85rem; color:var(--muted); margin-top:6px;">
+        Ya tienes cuenta?
+        <a href="/login.html" style="color:var(--tinto); font-weight:500;">Inicia sesion</a>
+      </p>
+    </form>
+
+    <a href="/" class="back-link">← Volver al inicio</a>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
